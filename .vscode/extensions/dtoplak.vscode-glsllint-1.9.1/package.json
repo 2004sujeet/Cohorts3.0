@@ -1,0 +1,193 @@
+{
+	"name": "vscode-glsllint",
+	"version": "1.9.1",
+	"publisher": "dtoplak",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/hsimpson/vscode-glsllint.git"
+	},
+	"engines": {
+		"vscode": "^1.38.0"
+	},
+	"license": "MIT",
+	"displayName": "GLSL Lint",
+	"description": "Linting of GLSL shader code",
+	"categories": [
+		"Programming Languages",
+		"Linters"
+	],
+	"keywords": [
+		"GLSL",
+		"Shader",
+		"Fragment shader",
+		"OpenGL",
+		"WebGL",
+		"OpenGL Shading Language",
+		"Vulkan"
+	],
+	"icon": "icon.png",
+	"extensionDependencies": [
+		"slevesque.shader"
+	],
+	"activationEvents": [
+		"*"
+	],
+	"main": "./dist/extension",
+	"contributes": {
+		"languages": [
+			{
+				"id": "glsl",
+				"aliases": [
+					"GLSL"
+				],
+				"extensions": [
+					".vert",
+					".tesc",
+					".tese",
+					".geom",
+					".frag",
+					".comp",
+					".rgen",
+					".rint",
+					".rahit",
+					".rchit",
+					".rmiss",
+					".rcall",
+					".mesh",
+					".task"
+				]
+			}
+		],
+		"configuration": {
+			"type": "object",
+			"title": "GLSL Lint",
+			"properties": {
+				"glsllint.glslangValidatorPath": {
+					"scope": "machine",
+					"type": "string",
+					"default": "",
+					"description": "The path to the glslangValidator executable"
+				},
+				"glsllint.glslangValidatorArgs": {
+					"type": "array",
+					"default": [],
+					"items": {
+						"type": "string"
+					},
+					"description": "Arguments for the glslangValidator executable"
+				},
+				"glsllint.glslifyPattern": {
+					"type": "string",
+					"default": "#pragma glslify:",
+					"description": "Regex pattern for glslify pragma"
+				},
+				"glsllint.glslifyAutoOpenOnError": {
+					"type": "boolean",
+					"default": true,
+					"description": "Opens the glslified code when there is a linting error"
+				},
+				"glsllint.glslifyOptions": {
+					"type": "object",
+					"default": {},
+					"description": "Specify glslify options used in glslify.compile if basedir is not set then the workspace root path is used"
+				},
+				"glsllint.glslifyUseCurrentFileAsBasedir": {
+					"type": "boolean",
+					"default": false,
+					"description": "Use the current file as the basedir for glslify"
+				},
+				"glsllint.additionalStageAssociations": {
+					"type": "object",
+					"default": {},
+					"description": "Add another extension -> stage mapping (e.g.: \".vert\": \"vert\""
+				},
+				"glsllint.fallBackStage": {
+					"type": "string",
+					"default": "",
+					"description": "Fallback stage for when the shader stage could not be decuted"
+				},
+				"glsllint.supportedLangsWithStringLiterals": {
+					"type": "array",
+					"default": [
+						"javascript",
+						"javascriptreact",
+						"typescript",
+						"typescriptreact",
+						"elm"
+					],
+					"description": "VSCode language id's to support for string literal validation"
+				},
+				"glsllint.languageSettings": {
+					"type": "object",
+					"description": "Language specific settings",
+					"default": {
+						"javascript": {
+							"parser": "TSAST"
+						},
+						"javascriptreact": {
+							"parser": "TSAST"
+						},
+						"typescript": {
+							"parser": "TSAST"
+						},
+						"typescriptreact": {
+							"parser": "TSAST"
+						},
+						"elm": {
+							"parser": "REGEX",
+							"patternStart": "\\[glsl",
+							"patternEnd": "\\|\\]"
+						}
+					}
+				},
+				"glsllint.linkShader": {
+					"type": "boolean",
+					"default": true,
+					"description": "Link all input files together to form a single module ('-l' option for glslangValidator, used for includes)"
+				},
+				"glsllint.useIncludeDirOfFile": {
+					"type": "boolean",
+					"default": true,
+					"description": "Add -I[DIR_OF_FILE] to the glslangValidator command"
+				}
+			}
+		}
+	},
+	"scripts": {
+		"package": "vsce package",
+		"vscode:prepublish": "webpack --config ./webpack.config.ts --mode production",
+		"webpack": "webpack --config ./webpack.config.ts --mode development",
+		"webpack-dev": "webpack --config ./webpack.config.ts --mode development --watch",
+		"test-compile": "tsc -p ./",
+		"test": "webpack --config ./webpack.config.ts --mode production && node ./node_modules/vscode/bin/test",
+		"check-types": "tsc --noemit",
+		"lint:ts": "eslint . --fix",
+		"lint": "yarn check-types && yarn lint:ts",
+		"prettier": "prettier --write ."
+	},
+	"devDependencies": {
+		"@types/node": "^24.3.0",
+		"@types/vscode": "1.38.0",
+		"@types/webpack": "^5.28.5",
+		"eslint": "^9.34.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-prettier": "^5.5.4",
+		"prettier": "^3.6.2",
+		"ts-loader": "^9.5.2",
+		"ts-node": "^10.9.2",
+		"typescript-eslint": "^8.40.0",
+		"vsce": "^2.15.0",
+		"vscode-test": "^1.6.1",
+		"webpack": "^5.101.3",
+		"webpack-cli": "^6.0.1"
+	},
+	"dependencies": {
+		"glslify": "^7.1.1",
+		"typescript": "^5.9.2"
+	},
+	"__metadata": {
+		"installedTimestamp": 1765617145082,
+		"targetPlatform": "undefined",
+		"size": 4009762
+	}
+}
